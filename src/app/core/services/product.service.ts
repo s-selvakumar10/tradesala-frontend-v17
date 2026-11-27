@@ -1,20 +1,33 @@
 import { Injectable } from '@angular/core';
 import { Observable, Subject } from 'rxjs';
-import { delay, filter, map, shareReplay } from 'rxjs/operators';
+import { catchError, delay, filter, map, shareReplay, tap } from 'rxjs/operators';
 
 import { Product, Review, Attributes, PriceRange } from '../models/product';
 import { ApiService } from 'src/app/shared/services/api.service';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Injectable({
   providedIn: 'root',
 })
 export class ProductService {
-  constructor(private api: ApiService) {}
+  constructor(private api: ApiService, private route: ActivatedRoute, private router: Router) {}
 
-  getProduct(product_slug: string): Observable<Product> {
+  getProduct(product_slug: string): Observable<any> {
     return this.api
-      .get<{ product: Product }>(`v1/product/${product_slug}`)
-      .pipe(map((resp) => resp.product));
+      .get<any>(`v1/product/${product_slug}`)
+      .pipe(
+        tap((resp) => {
+          console.log('Product response:', resp);         
+          
+        }),
+        map(({product}) => product),
+        catchError((err) => {
+          if (err?.status === 404) {
+             this.router.navigateByUrl(`${'/' + product_slug + '/p/' + err?.error?.product}`);
+          }
+          throw err;
+        })
+      );
   }
 
   getAllProducts(filters: {}): Observable<{ meta: any; products: Product[] }> {

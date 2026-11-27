@@ -9,7 +9,7 @@ export const environment = {
   staging: false,
   //baseUrl: 'http://api.tradesala.local',
   mediaUrl: 'http://admin.tradesala.com',
-  baseUrl: 'https://api.tradesala.com',
+  baseUrl: 'http://api.tradesala.local',
   frontEndUrl: 'https://tradesala.com',
   appName: 'Tradesala',
   config: DEFAULT_CONFIG,

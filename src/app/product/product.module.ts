@@ -15,9 +15,11 @@ import { ProductStickyDirective } from '../shared/sticky-sidebar/product-sticky.
 import { ProductComboOfferComponent } from './product-combo-offer/product-combo-offer.component';
 import { SellerOfferPopupComponent } from './modal-box/seller-offer-popup/seller-offer-popup.component';
 import { ProductImagesSkeletonComponent } from './product-images-skeleton/product-images-skeleton.component';
+import { Product404Component } from './product-404/product-404.component';
 
 @NgModule({
   declarations: [
+    Product404Component,
     ProductDetailPageComponent,
     ProductDetailComponent,
     ProductImagesSkeletonComponent,

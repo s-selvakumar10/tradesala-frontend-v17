@@ -6,6 +6,7 @@
         
     </div>
 </section>
+@if(product) {
 <section class="main-content padding-y bg-theme-light">
     <div class="container">
         <div class="row">           
@@ -384,4 +385,5 @@
 } @placeholder {
     <app-empty-products [title]="'Related Products'" [count]="6"></app-empty-products>
 } 
+}
 

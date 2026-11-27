@@ -16,8 +16,13 @@ export class ProductResolver  {
     const productId = route.params['productid'];
 
     return this.productService.getProduct(productId).pipe(
-      catchError(_ => {
-        this.router.navigate(['']);
+      catchError(err => {
+         console.error('Error fetching product:', err);
+        if (err.status === 404) {         
+          this.router.navigate(['' + productId + '/p/' + err?.error?.product]);
+        } else {          
+          this.router.navigate(['']);
+        }        
         return of(new Product());
       })
     )

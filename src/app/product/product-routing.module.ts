@@ -3,6 +3,7 @@ import { RouterModule, Routes } from "@angular/router";
 
 import { ProductResolver } from "./guards/product.resolver";
 import { ProductDetailPageComponent } from "./product-detail-page.component";
+import { Product404Component } from "./product-404/product-404.component";
 
 const routes: Routes = [    
     {
@@ -10,7 +11,11 @@ const routes: Routes = [
         component: ProductDetailPageComponent,
         resolve: { product: ProductResolver },
         data:{ breadcrumb: (data: any) => `${data.product.name}` }
-    }
+    },
+    {
+        path : ':productid/p/:productslug',
+        component: Product404Component
+    },
 ];
 
 @NgModule({
